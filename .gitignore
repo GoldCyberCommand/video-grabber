@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# never commit downloaded media
+*.mp4
+*.mp3
+*.webm
+*.m4a
+downloads/
