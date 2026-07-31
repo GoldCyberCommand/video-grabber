@@ -1,41 +1,119 @@
 # video-grabber
 
-Simple downloader for YouTube, Facebook, Instagram and TikTok videos — full videos, reels, shorts. A thin zero-dependency Python wrapper around [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+Download videos from **YouTube, Facebook, Instagram and TikTok** with one command — full videos, Reels and Shorts included.
 
-## Requirements
+It's a small Python script that wraps [yt-dlp](https://github.com/yt-dlp/yt-dlp) (the tool that does the heavy lifting) with sensible defaults, so you don't need to learn any of yt-dlp's options.
 
 ```sh
-brew install yt-dlp ffmpeg
+python3 grab.py "https://www.facebook.com/reel/1858145281980282"
 ```
+
+That's it. The video lands in `Downloads/video-grabber/facebook/` as a normal `.mp4` you can play anywhere.
+
+---
+
+## Setup (one time, ~5 minutes)
+
+You need three things installed: **Python 3**, **yt-dlp** and **ffmpeg**. Here's how, per operating system. If you're not sure whether you already have them, just run the commands — they're safe to re-run.
+
+### macOS
+
+1. Install [Homebrew](https://brew.sh) if you don't have it (paste this in the Terminal app):
+
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+2. Install the tools:
+
+   ```sh
+   brew install yt-dlp ffmpeg
+   ```
+
+   (Python 3 already comes with macOS.)
+
+### Windows
+
+1. Install Python from [python.org/downloads](https://www.python.org/downloads/) — during install, **tick "Add Python to PATH"**.
+2. Open **PowerShell** and install the tools with winget (built into Windows 10/11):
+
+   ```powershell
+   winget install yt-dlp.yt-dlp Gyan.FFmpeg
+   ```
+
+3. Close and reopen PowerShell so it picks up the new tools.
+
+> On Windows, use `python` instead of `python3` in the commands below.
+
+### Linux (Debian/Ubuntu)
+
+```sh
+sudo apt update && sudo apt install -y python3 ffmpeg && sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp && sudo chmod a+rx /usr/local/bin/yt-dlp
+```
+
+(The apt version of yt-dlp is often too old to keep up with site changes, hence installing it straight from GitHub.)
+
+### Get the script
+
+```sh
+git clone https://github.com/GoldCyberCommand/video-grabber.git
+cd video-grabber
+```
+
+No git? Click the green **Code** button on this page → **Download ZIP** → unzip it → open a terminal in that folder.
+
+---
 
 ## Usage
 
-```sh
-python3 grab.py <url> [<url> ...]
-```
-
-Examples:
+Download a video (works for any supported site — just paste the link in quotes):
 
 ```sh
-# a Facebook reel
-python3 grab.py "https://www.facebook.com/reel/1858145281980282"
-
-# several at once, mixed platforms
-python3 grab.py "https://youtu.be/..." "https://www.tiktok.com/@user/video/..."
-
-# audio only (mp3)
-python3 grab.py -a "https://youtu.be/..."
-
-# custom output directory
-python3 grab.py -o ~/Desktop "https://www.instagram.com/reel/..."
+python3 grab.py "https://www.youtube.com/watch?v=XXXXXXXX"
+python3 grab.py "https://www.facebook.com/reel/1234567890"
+python3 grab.py "https://www.instagram.com/reel/XXXXXXXX/"
+python3 grab.py "https://www.tiktok.com/@someone/video/1234567890"
 ```
 
-Files are saved to `~/Downloads/video-grabber/<platform>/` by default, named `Title [id].mp4`.
+Several at once:
+
+```sh
+python3 grab.py "https://youtu.be/aaa" "https://www.tiktok.com/@b/video/123"
+```
+
+Audio only (saves an .mp3 — handy for podcasts/nasheeds):
+
+```sh
+python3 grab.py -a "https://youtu.be/XXXXXXXX"
+```
+
+Choose where files go (default is `~/Downloads/video-grabber/`):
+
+```sh
+python3 grab.py -o ~/Desktop "https://youtu.be/XXXXXXXX"
+```
+
+Files are sorted into a folder per platform and named `Title [id].mp4`.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `error: yt-dlp not found` | Redo the setup step for your OS; then close and reopen the terminal. |
+| A site that used to work now fails | The site changed something. Update yt-dlp: `brew upgrade yt-dlp` (macOS), `winget upgrade yt-dlp.yt-dlp` (Windows), or `sudo yt-dlp -U` (Linux). This fixes it 95% of the time. |
+| "This video is private / login required" | The script only handles public content. Private or age-gated posts need yt-dlp's `--cookies-from-browser` feature — see [yt-dlp's docs](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp). |
+| Pasted a link without quotes and got weird errors | URLs contain characters (`?`, `&`) that terminals treat specially — always wrap the URL in `"quotes"`. |
+
+---
 
 ## Notes
 
-- Best available quality is picked automatically and remuxed to `.mp4`.
-- `--no-playlist` is always on — pasting a video that belongs to a playlist downloads just that video.
-- Private/age-gated content isn't handled (would need browser cookies via yt-dlp's `--cookies-from-browser`).
-- If a platform stops working, it's almost always a site change fixed upstream: `brew upgrade yt-dlp`.
-- Only download content you have the right to save. Personal use of public content; respect creators and platform terms.
+- Best available quality is picked automatically and merged into a standard `.mp4`.
+- Playlist links only download the single video you pasted, never the whole playlist.
+- Only download content you have the right to save — personal use of public content; respect creators and each platform's terms of service.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
