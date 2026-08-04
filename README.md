@@ -1,5 +1,8 @@
 # video-grabber
 
+[![Download](https://img.shields.io/github/v/release/GoldCyberCommand/video-grabber?label=Download&style=for-the-badge)](https://github.com/GoldCyberCommand/video-grabber/releases/latest)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-☕-FFDD00?style=for-the-badge)](https://buymeacoffee.com/goldcybercommandlimited)
+
 Download videos from **YouTube, Facebook, Instagram and TikTok** with one command — full videos, Reels and Shorts included.
 
 It's a small Python script that wraps [yt-dlp](https://github.com/yt-dlp/yt-dlp) (the tool that does the heavy lifting) with sensible defaults, so you don't need to learn any of yt-dlp's options.
@@ -55,12 +58,17 @@ sudo apt update && sudo apt install -y python3 ffmpeg && sudo curl -L https://gi
 
 ### Get the script
 
+**Easiest:** grab the ZIP from the [latest release](https://github.com/GoldCyberCommand/video-grabber/releases/latest), unzip it, and open a terminal in that folder:
+
+- **macOS:** right-click the unzipped folder in Finder → **Services → New Terminal at Folder** (or drag the folder onto the Terminal icon).
+- **Windows:** open the unzipped folder in Explorer, click the address bar, type `powershell`, press Enter.
+
+**Or with git:**
+
 ```sh
 git clone https://github.com/GoldCyberCommand/video-grabber.git
 cd video-grabber
 ```
-
-No git? Click the green **Code** button on this page → **Download ZIP** → unzip it → open a terminal in that folder.
 
 ---
 
@@ -113,6 +121,10 @@ Files are sorted into a folder per platform and named `Title [id].mp4`.
 - Best available quality is picked automatically and merged into a standard `.mp4`.
 - Playlist links only download the single video you pasted, never the whole playlist.
 - Only download content you have the right to save — personal use of public content; respect creators and each platform's terms of service.
+
+## Support
+
+If this saved you some time, you can [buy me a coffee ☕](https://buymeacoffee.com/goldcybercommandlimited) — much appreciated!
 
 ## License
 
